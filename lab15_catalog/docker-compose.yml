@@ -1,0 +1,14 @@
+# Локальный учебный стенд. Порт открыт только на localhost.
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: lab15_mongo
+    ports:
+      - "127.0.0.1:27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+    volumes:
+      - mongo_data:/data/db
+volumes:
+  mongo_data:
